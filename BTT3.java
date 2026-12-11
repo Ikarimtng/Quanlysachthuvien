@@ -4,26 +4,18 @@ import java.util.Scanner;
 public class QuanLySach {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in, "UTF-8");
-
-        // ===== NHẬP DỮ LIỆU =====
         System.out.print("Nhập mã sách: ");
         String maSach = sc.nextLine();
-
         System.out.print("Nhập tên sách: ");
         String tenSach = sc.nextLine();
-
         System.out.print("Nhập tác giả: ");
         String tacGia = sc.nextLine();
-
         System.out.print("Nhập năm xuất bản: ");
         int namXB = sc.nextInt();
-
         System.out.print("Nhập đơn giá: ");
         double donGia = sc.nextDouble();
-
         System.out.print("Nhập số lượng: ");
         int soLuong = sc.nextInt();
-
         System.out.println("\nChọn loại sách:");
         System.out.println("1. Sách giáo khoa");
         System.out.println("2. Sách tham khảo");
@@ -32,7 +24,6 @@ public class QuanLySach {
         System.out.print("Nhập lựa chọn (1-4): ");
         int chon = sc.nextInt();
 
-        // ===== Bài 1: Kiểm tra dữ liệu hợp lệ =====
         int namHienTai = Year.now().getValue();
         if (donGia <= 0) {
             System.out.println("\nDữ liệu không hợp lệ: đơn giá phải > 0.");
@@ -45,12 +36,10 @@ public class QuanLySach {
             return;
         }
 
-        // ===== Tính tiền =====
         double thanhTien = donGia * soLuong;
         double phiVanChuyen = thanhTien * 0.05;
         double tongTienNhap = thanhTien + phiVanChuyen;
 
-        // ===== Bài 2: Phân loại giá =====
         String loaiGia;
         if (donGia < 50000) {
             loaiGia = "Sách giá thấp";
@@ -62,7 +51,6 @@ public class QuanLySach {
             loaiGia = "Sách giá đặc biệt";
         }
 
-        // ===== Bài 3: Phân loại tồn kho =====
         String tonKho;
         if (soLuong == 0) {
             tonKho = "Hết sách";
@@ -74,7 +62,6 @@ public class QuanLySach {
             tonKho = "Còn nhiều";
         }
 
-        // ===== Bài 4: switch chọn loại sách =====
         String loaiSach;
         switch (chon) {
             case 1:
@@ -93,7 +80,6 @@ public class QuanLySach {
                 loaiSach = "Lựa chọn không hợp lệ";
         }
 
-        // ===== IN KẾT QUẢ MỘT LẦN =====
         System.out.println("\n===== THÔNG TIN SÁCH =====");
         System.out.println("Mã sách       : " + maSach);
         System.out.println("Tên sách      : " + tenSach);
